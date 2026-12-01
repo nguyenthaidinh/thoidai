@@ -1,0 +1,32 @@
+# Runtime configuration and credentials
+/Server/resources/config/server.properties
+/Login/server.ini
+**/.env
+**/.env.*
+*.dpapi
+*.pfx
+*.p12
+*.jks
+*.key
+*.keystore
+*.pem
+*.sql
+
+# Java, Unity, IDE and builds
+**/target/
+/Server/log/
+/Login/log/
+/ModGame/Library/
+/ModGame/Temp/
+/ModGame/Logs/
+/ModGame/obj/
+/ModGame/UserSettings/
+/ModGame/Build/
+/ModGame/Builds/
+*.class
+*.jar
+*.log
+*.bak
+*.csproj
+*.sln
+.idea/

@@ -1,0 +1,42 @@
+##config db 14.225.198.8
+server.db.ip=localhost
+server.db.port=3306
+server.db.name=ngocrong
+server.db.us=root
+server.db.pw=
+server.db.maxactive=99999
+
+##config server
+
+##config server
+server.sv=1
+server.sv1=Th\u1EDDi \u0111\u1EA1i anh h\u00F9ng:127.0.0.1:14445
+server.port=14445
+
+server.debug= false
+
+server.waitlogin=5
+server.maxperip=5
+server.maxplayer=1500
+server.expserver=4
+server.name=Lio \u0111\u1EB9p trai
+server.domain=localhost
+
+server.key = 
+server.key2 = 
+server.activeKey = true
+
+api.port=8181
+api.key=
+
+#hikariCP
+server.hikari.minIdle=5
+server.hikari.poolSize=200
+server.hikari.cachePre=true
+server.hikari.cacheSize=250
+server.hikari.cacheSqlLimit=2048
+
+execute.command=
+
+server.event=3
+##config server 1 = halloween, 2 = 20/11 nha giao , 3 noel, 4 tet, 5 sk8/3
