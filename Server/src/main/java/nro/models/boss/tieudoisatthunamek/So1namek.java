@@ -27,6 +27,7 @@ public class So1namek extends FutureBoss {
             damage = 1;
             this.nPoint.subHP(damage);
             if (isDie()) {
+                dropBossCurrency(plAtt);
                 rewards(plAtt);
                 notifyPlayeKill(plAtt);
                 die();
@@ -42,11 +43,7 @@ public class So1namek extends FutureBoss {
         // Cộng điểm vào SQL
         // TopBoss.update(pl);
         /// Rơi vật phẩm
-        if (Util.isTrue(50, 100)) {
-            ItemMap itemMap = new ItemMap(this.zone, 861, Util.nextInt(1000, 10000),
-                    pl.location.x, this.zone.map.yPhysicInTop(pl.location.x, pl.location.y - 24), pl.id);
-            Service.getInstance().dropItemMap(this.zone, itemMap);
-        } else {
+        if (!Util.isTrue(50, 100)) {
             ItemMap itemMap = new ItemMap(this.zone, Util.nextInt(1066, 1070), Util.nextInt(10, 20),
                     pl.location.x, this.zone.map.yPhysicInTop(pl.location.x, pl.location.y - 24), pl.id);
             Service.getInstance().dropItemMap(this.zone, itemMap);

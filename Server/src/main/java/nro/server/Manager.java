@@ -80,6 +80,7 @@ public class Manager {
     private static final Pattern EXP_RATE_LINE = Pattern.compile(
             "(?m)^([ \\t]*server\\.expserver[ \\t]*=[ \\t]*)[+-]?[0-9]+(?=[\\r\\n]|\\z)");
     private Path serverProperties;
+    java.time.LocalTime maintenanceTime;
 
     public static byte SERVER = 1;
     public static byte SECOND_WAIT_LOGIN = 40;
@@ -1042,6 +1043,8 @@ public class Manager {
         if ((value = properties.get("server.maxplayer")) != null) {
             MAX_PLAYER = Integer.parseInt(String.valueOf(value));
         }
+        maintenanceTime = AutoMaintenance.readTime(properties);
+        nro.models.boss.BossGoldBars.configure(properties);
         if ((value = properties.get(EXP_RATE_KEY)) != null) {
             RATE_EXP_SERVER = Byte.parseByte(String.valueOf(value));
         }

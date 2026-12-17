@@ -33,6 +33,7 @@ public class Berushalloween extends FutureBoss {
             damage = 1;
             this.nPoint.subHP(damage);
             if (isDie()) {
+                dropBossCurrency(plAtt);
                 rewards(plAtt);
                 notifyPlayeKill(plAtt);
                 die();

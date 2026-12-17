@@ -40,3 +40,34 @@ execute.command=
 
 server.event=3
 ##config server 1 = halloween, 2 = 20/11 nha giao , 3 noel, 4 tet, 5 sk8/3
+# Daily shutdown in server local time (HH:mm), five minute warning
+server.maintenance.enabled=true
+server.maintenance.time=05:00
+
+# Boss drops: percent,min,max. Jackpot: percent,amount. No daily cap.
+boss.goldbar.enabled=true
+boss.goldbar.tier1=20,1,3
+boss.goldbar.tier2=25,2,5
+boss.goldbar.tier3=30,3,7
+boss.goldbar.tier4=40,5,10
+boss.goldbar.tier5=50,7,15
+boss.goldbar.tier6=70,10,20
+boss.goldbar.event=100,5,10
+boss.goldbar.jackpot.enabled=true
+boss.goldbar.jackpot.1=1,30
+boss.goldbar.jackpot.2=0.5,50
+boss.goldbar.jackpot.3=0.1,100
+boss.ruby.enabled=true
+boss.ruby.tier1=30,15,40
+boss.ruby.tier2=35,40,75
+boss.ruby.tier3=40,75,150
+boss.ruby.tier4=50,110,225
+boss.ruby.tier5=60,150,375
+boss.ruby.tier6=80,225,525
+boss.ruby.event=100,75,150
+boss.ruby.mabu=50,40,110
+boss.ruby.mabu_final=100,225,375
+boss.ruby.jackpot.enabled=true
+boss.ruby.jackpot.1=1,375
+boss.ruby.jackpot.2=0.5,750
+boss.ruby.jackpot.3=0.1,1500

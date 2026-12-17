@@ -419,6 +419,7 @@ public abstract class Boss extends Player implements BossInterface {
             damage = methodBeforeGetDamage(damage, plAtt);
             this.nPoint.subHP(damage);
             if (isDie()) {
+                dropBossCurrency(plAtt);
                 rewards(plAtt);
                 notifyPlayeKill(plAtt);
                 die();
@@ -426,6 +427,25 @@ public abstract class Boss extends Player implements BossInterface {
             return damage;
         } else {
             return 0;
+        }
+    }
+
+    private volatile boolean currencyRolled;
+
+    protected final synchronized void dropBossCurrency(Player killer) {
+        if (currencyRolled || isNotLastTypeBoss() || !isDie()) {
+            return;
+        }
+        currencyRolled = true;
+        try {
+            BossGoldBars.drop(this, killer);
+        } catch (Exception e) {
+            Log.error(BossGoldBars.class, e);
+        }
+        try {
+            BossRuby.drop(this, killer);
+        } catch (Exception e) {
+            Log.error(BossRuby.class, e);
         }
     }
 
@@ -594,6 +614,7 @@ public abstract class Boss extends Player implements BossInterface {
 
     @Override
     public void respawn() {
+        currencyRolled = false;
         this.init();
         this.indexTalkBefore = 0;
         this.indexTalkAfter = 0;

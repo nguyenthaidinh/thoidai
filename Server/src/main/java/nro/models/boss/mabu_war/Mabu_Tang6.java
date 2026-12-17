@@ -100,10 +100,7 @@ public class Mabu_Tang6 extends BossMabuWar {
 
     @Override
     public void rewards(Player pl) {
-        if (Util.isTrue(80, 100)) {
-            ItemMap itemMap = new ItemMap(this.zone, 861, 1, this.location.x, this.zone.map.yPhysicInTop(this.location.x, 100), -1);
-            Service.getInstance().dropItemMap(this.zone, itemMap);
-        }
+        dropBossCurrency(pl);
 
         TaskService.gI().checkDoneTaskKillBoss(pl, this);
         generalRewards(pl);

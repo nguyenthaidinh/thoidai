@@ -47,6 +47,8 @@ public class Input {
     public static final int SEND_ITEM_OP = 512;
     public static final int TANG_SKH = 513;
     public static final int DOI_HONG_NGOC = 514;
+    private static final int GOLD_BAR_RUBY = 515;
+    private static final int RUBY_PER_BAR = 2;
     public static final byte NUMERIC = 0;
     public static final byte ANY = 1;
     public static final byte PASSWORD = 2;
@@ -158,6 +160,9 @@ public class Input {
                     }
                     break;
 
+                case GOLD_BAR_RUBY:
+                    exchangeGoldBars(player, text);
+                    break;
                 case DOI_HONG_NGOC:
                     try {
                         int soLuong = Integer.parseInt(text[0]);
@@ -431,6 +436,62 @@ public class Input {
 
     public void createFormDoiThoiVang(Player pl) {
         createForm(pl, DOI_THOI_VANG, "1K VNĐ = 100 TV", new SubInput("Nhập Số TV Muốn Đổi", NUMERIC));
+    }
+
+    public void createFormGoldBarRuby(Player player) {
+        createForm(player, GOLD_BAR_RUBY, "1 thỏi vàng = " + RUBY_PER_BAR + " Hồng Ngọc",
+                new SubInput("Nhập số thỏi vàng muốn đổi", NUMERIC));
+    }
+
+    private void exchangeGoldBars(Player player, String[] text) {
+        synchronized (player) {
+            if (player.iDMark.getTypeInput() != GOLD_BAR_RUBY) return;
+            player.iDMark.setTypeInput(-1);
+            if (player.isUseMaBaoVe || TransactionService.PLAYER_TRADE.containsKey(player)) {
+                Service.gI().sendThongBao(player, "Không thể đổi khi đang giao dịch hoặc bật bảo vệ.");
+                return;
+            }
+            int count;
+            try {
+                count = text.length == 1 ? Integer.parseInt(text[0].trim()) : 0;
+            } catch (NumberFormatException e) {
+                count = 0;
+            }
+            String result = convertGoldBars(player.inventory, count);
+            if (result == null) {
+                InventoryService.gI().sendItemBags(player);
+                Service.gI().sendMoney(player);
+                result = "Đã đổi " + count + " thỏi vàng lấy " + (count * RUBY_PER_BAR) + " Hồng Ngọc.";
+            }
+            Service.gI().sendThongBao(player, result);
+        }
+    }
+
+    static String convertGoldBars(Inventory inventory, int count) {
+        if (count <= 0) return "Số thỏi vàng phải là số nguyên dương.";
+        long credit = (long) count * RUBY_PER_BAR;
+        if (inventory.ruby < 0 || inventory.ruby + credit > Integer.MAX_VALUE)
+            return "Số Hồng Ngọc sau khi đổi vượt giới hạn.";
+        long total = 0;
+        for (Item item : inventory.itemsBag) {
+            if (isGoldBar(item)) total += item.quantity;
+        }
+        if (total < count) return "Bạn chỉ có " + total + " thỏi vàng trong hành trang.";
+        int remaining = count;
+        for (int i = 0; remaining > 0 && i < inventory.itemsBag.size(); i++) {
+            Item item = inventory.itemsBag.get(i);
+            if (!isGoldBar(item)) continue;
+            int take = Math.min(remaining, item.quantity);
+            item.quantity -= take;
+            remaining -= take;
+            if (item.quantity == 0) inventory.itemsBag.set(i, new Item());
+        }
+        inventory.ruby += (int) credit;
+        return null;
+    }
+
+    private static boolean isGoldBar(Item item) {
+        return item != null && item.isNotNullItem() && item.template.id == ConstItem.THOI_VANG && item.quantity > 0;
     }
 
     public void createFormDoiHongNgoc(Player pl) {

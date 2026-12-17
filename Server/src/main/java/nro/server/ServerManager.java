@@ -100,7 +100,7 @@ public class ServerManager {
             activeLogin();
             autoTask();
 
-            new Thread(AutoMaintenance.gI(), "Thread Bảo Trì Định Kỳ").start();
+            AutoMaintenance.schedule(Manager.gI().maintenanceTime);
 
             activeServerSocket();
         } catch (Exception e) {

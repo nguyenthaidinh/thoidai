@@ -944,7 +944,7 @@ public class NpcFactory {
                                                     + "|7|-----Lio đẹp trai-----\n"
                                                     + "|5|Số Dư Hiện Tại Của Bạn là: " + player.soDuVND + " VNĐ",
                                             "Đổi\n Thỏi Vàng", "Đổi \n Hồng Ngọc",
-                                            "Mua Đệ Tử", "Từ chối");
+                                            "Mua Đệ Tử", "Thỏi vàng\nsang Hồng Ngọc", "Từ chối");
                                 }
                             }
                         }
@@ -958,6 +958,7 @@ public class NpcFactory {
                                             Input.gI().createFormDoiThoiVang(player);
                                         case 1 ->
                                             Input.gI().createFormDoiHongNgoc(player);
+                                        case 3 -> Input.gI().createFormGoldBarRuby(player);
                                         case 2 -> {
                                             this.createOtherMenu(player, 2,
                                                     "|7|Đừng sợ bắt đầu lại. Đôi khi, đó là cơ hội để xây lại tốt hơn.\n"
