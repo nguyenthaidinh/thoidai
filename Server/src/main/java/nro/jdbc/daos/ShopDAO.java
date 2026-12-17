@@ -1,5 +1,7 @@
 package nro.jdbc.daos;
 
+import nro.consts.ConstItem;
+import nro.consts.ConstNpc;
 import nro.models.item.ItemOption;
 import nro.models.shop.ItemShop;
 import nro.models.shop.Shop;
@@ -49,7 +51,38 @@ public class ShopDAO {
         } catch (Exception e) {
             Log.error(ShopDAO.class, e);
         }
+        addGoldExpansionShops(list);
         return list;
+    }
+
+    // Build offers in memory so existing databases need no new shop rows.
+    private static void addGoldExpansionShops(List<Shop> shops) {
+        Shop witch = new Shop();
+        witch.npcId = ConstNpc.BA_HAT_MIT;
+        witch.shopOrder = 4;
+        TabShop tab = new TabShop();
+        tab.shop = witch;
+        tab.name = "Túi vàng";
+        witch.tabShops.add(tab);
+        addGoldExpansion(tab, ConstItem.THOI_VANG, 20);
+        shops.add(witch);
+        for (Shop shop : shops) {
+            if (shop.npcId == ConstNpc.TORIBOT && shop.shopOrder == 0 && !shop.tabShops.isEmpty()) {
+                addGoldExpansion(shop.tabShops.get(0), ConstItem.HONG_NGOC, 50);
+            }
+        }
+    }
+
+    private static void addGoldExpansion(TabShop tab, int currency, int cost) {
+        ItemShop offer = new ItemShop();
+        offer.tabShop = tab;
+        offer.temp = ItemService.gI().getTemplate(ConstItem.MO_RONG_TUI_VANG);
+        offer.temp.description = "Thêm 1 tỷ sức chứa vàng";
+        offer.itemExchange = currency;
+        offer.iconSpec = ItemService.gI().getTemplate(currency).iconID;
+        offer.costSpec = cost;
+        offer.isNew = true;
+        tab.itemShops.add(offer);
     }
 
     private static void loadShopTab(Connection con, Shop shop) {

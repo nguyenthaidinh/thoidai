@@ -328,6 +328,7 @@ public class ConstNpc {
         public static final int SHOP_BA_HAT_MIT_3 = 516;
         public static final int SHOP_SU_KIEN_TET = 517;
         public static final int SHOP_TORIBOT = 518;
+        public static final int SHOP_TUI_VANG = 1520;
 
         public static final int SHOP_SANTA_3 = 519;
         public static final int MENU_QUAY_CT = 520;

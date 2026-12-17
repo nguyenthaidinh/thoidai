@@ -311,6 +311,9 @@ public class UseItem {
                 }
             } else {
                 switch (item.template.id) {
+                    case ConstItem.MO_RONG_TUI_VANG:
+                        InventoryService.gI().expandGoldBag(pl, item, true);
+                        return;
                     case ConstItem.GOI_10_RADA_DO_NGOC:
                         findNamekBall(pl, item);
                         break;

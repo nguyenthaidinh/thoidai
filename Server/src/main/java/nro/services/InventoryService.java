@@ -138,18 +138,34 @@ public class InventoryService {
                 Service.getInstance().sendThongBaoOK(player, "Rương đồ của bạn đã đạt tối đa");
                 return false;
             }
-        } else if (item.template.id == 988) {
-            if (player.inventory.getGoldLimit() < 10000000000L) {
-                player.inventory.goldLimit += 100000000;
-                Service.getInstance().sendThongBao(player, "Giới hạn vàng của bạn đã tăng lên 100Tr\n"
-                        + "Giới hạn vàng hiện tại của bạn là " + Util.numberToMoney(player.inventory.getGoldLimit()));
-                return true;
-            } else {
+        } else if (item.template.id == ConstItem.MO_RONG_TUI_VANG) {
+            return expandGoldBag(player, item, false);
+        }
+        return addItemList(player.inventory.itemsBag, item, maxQuantity);
+    }
+
+    public boolean expandGoldBag(Player player, Item item, boolean fromBag) {
+        synchronized (player.inventory) {
+            if (!item.isNotNullItem() || item.template.id != ConstItem.MO_RONG_TUI_VANG
+                    || item.quantity <= 0 || (fromBag && !player.inventory.itemsBag.contains(item))) {
+                return false;
+            }
+            if (!player.inventory.expandGoldLimit(fromBag ? 1 : item.quantity)) {
                 Service.getInstance().sendThongBaoOK(player, "Giới hạn vàng của bạn đã đạt tối đa");
                 return false;
             }
+            if (fromBag) {
+                subQuantityItemsBag(player, item, 1);
+            } else {
+                item.quantity = 0;
+            }
         }
-        return addItemList(player.inventory.itemsBag, item, maxQuantity);
+        if (fromBag) {
+            sendItemBags(player);
+        }
+        Service.getInstance().sendThongBao(player, "Đã mở rộng túi vàng. Giới hạn mới là "
+                + Util.numberToMoney(player.inventory.getGoldLimit()) + " vàng");
+        return true;
     }
 
     public boolean addItemBody(Player player, Item item) {

@@ -108,6 +108,9 @@ public class ShopService {
             case ConstNpc.SHOP_SU_KIEN_TET:
                 shop = getShop(player, ConstNpc.QUY_LAO_KAME, 1, -1);
                 break;
+            case ConstNpc.SHOP_TUI_VANG:
+                shop = getShop(player, ConstNpc.BA_HAT_MIT, 4, -1);
+                break;
             case ConstNpc.SHOP_TORIBOT:
                 shop = getShop(player, ConstNpc.TORIBOT, 0, -1);
                 break;
@@ -353,6 +356,35 @@ public class ShopService {
         }
     }
 
+    private void buyGoldExpansion(Player player, ItemShop offer) {
+        synchronized (player.inventory) {
+            int cost = offer.costSpec;
+            if (cost <= 0 || !player.inventory.canExpandGoldLimit(1)) {
+                Service.gI().sendThongBao(player, "Không thể mở rộng túi vàng thêm");
+                return;
+            }
+            if (offer.itemExchange == ConstItem.HONG_NGOC) {
+                if (player.inventory.getRuby() < cost) {
+                    Service.gI().sendThongBao(player, "Bạn không đủ Hồng Ngọc");
+                    return;
+                }
+                player.inventory.subRuby(cost);
+            } else if (offer.itemExchange == ConstItem.THOI_VANG) {
+                Item bars = InventoryService.gI().findItemBagByTemp(player, ConstItem.THOI_VANG);
+                if (bars == null || bars.quantity < cost) {
+                    Service.gI().sendThongBao(player, "Bạn không đủ thỏi vàng");
+                    return;
+                }
+                InventoryService.gI().subQuantityItemsBag(player, bars, cost);
+            } else {
+                return;
+            }
+            player.inventory.expandGoldLimit(1);
+        }
+        Service.gI().sendThongBao(player, "Đã tăng 1 tỷ sức chứa. Giới hạn mới là "
+                + Util.numberToMoney(player.inventory.getGoldLimit()) + " vàng");
+    }
+
     private void buyItemShopNormal(Player player, ItemShop is) {
         if (is != null) {
             int itemShopID = is.temp.id;
@@ -366,8 +398,9 @@ public class ShopService {
                 Service.getInstance().sendMoney(player);
                 return;
             }
-            if (is.temp.id == 988 && player.inventory.getGoldLimit() >= 10000000000L) {
-                Service.getInstance().sendThongBao(player, "Giới hạn vàng của bạn đã đạt tối đa");
+            if (is.temp.id == ConstItem.MO_RONG_TUI_VANG) {
+                buyGoldExpansion(player, is);
+                InventoryService.gI().sendItemBags(player);
                 Service.getInstance().sendMoney(player);
                 return;
             }

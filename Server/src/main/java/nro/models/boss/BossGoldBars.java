@@ -94,13 +94,23 @@ public final class BossGoldBars {
         return new Award(bars, 0);
     }
 
+    static int rollGoldExpansion(int level, RandomGenerator rng) {
+        if (level == EVENT) return rng.nextInt(100) < 15 ? rng.nextInt(1, 6) : 0;
+        if (level >= 4 && level <= 6) return rng.nextInt(100) < 5 ? rng.nextInt(1, 4) : 0;
+        return 0;
+    }
+
     static void drop(Boss boss, Player attacker) {
         BossGoldBars settings = active;
         Player owner = attacker instanceof Pet pet ? pet.master : attacker;
-        if (settings == null || owner == null || !owner.isPl() || boss.zone == null
+        if (owner == null || !owner.isPl() || boss.zone == null
                 || boss.zone.map.isMapOffline || boss.zone.map.type != ConstMap.MAP_NORMAL) return;
         int level = boss instanceof nro.models.boss.event.EscortedBoss ? EVENT
                 : tier(boss.typeBosses == null ? (int) boss.id : boss.bossType);
+        // Independent of gold-bar settings, including the enabled switch.
+        int bags = rollGoldExpansion(level, ThreadLocalRandom.current());
+        if (bags > 0) boss.dropItemReward(ConstItem.MO_RONG_TUI_VANG, (int) owner.id, bags);
+        if (settings == null) return;
         Award award = settings.roll(level, ThreadLocalRandom.current());
         if (award.regular > 0) boss.dropItemReward(ConstItem.THOI_VANG, (int) owner.id, award.regular);
         if (award.jackpot > 0) {

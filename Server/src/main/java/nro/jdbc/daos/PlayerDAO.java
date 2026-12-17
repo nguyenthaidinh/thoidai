@@ -41,7 +41,7 @@ public class PlayerDAO {
         try {
             JSONArray dataInventory = new JSONArray();
 
-            dataInventory.add(2000);
+            dataInventory.add(2_000_000_000L);
             dataInventory.add(10000);
             dataInventory.add(0);
             String inventory = dataInventory.toJSONString();
@@ -110,6 +110,7 @@ public class PlayerDAO {
             }
             String itemsBody = dataBody.toJSONString();
 
+            final int starterGoldBars = 100;
             JSONArray dataBag = new JSONArray();
             for (int i = 0; i < 20; i++) {
                 JSONObject item = new JSONObject();
@@ -121,7 +122,7 @@ public class PlayerDAO {
                     options.add(option);
                     item.put("temp_id", 457);
                     item.put("create_time", System.currentTimeMillis());
-                    item.put("quantity", 10);
+                    item.put("quantity", starterGoldBars);
                 } else {
                     item.put("temp_id", -1);
                     item.put("create_time", 0);
@@ -327,7 +328,7 @@ public class PlayerDAO {
             ps.setString(26, petBody);
             ps.setString(27, petSkill);
             ps.setString(28, blackBall);
-            ps.setInt(29, 10); // gold bar
+            ps.setInt(29, starterGoldBars); // Tổng thỏi vàng trong túi và rương
             ps.setString(30, "{}");
             ps.setString(31, achive);
             LocalDateTime currentTime = LocalDateTime.now();

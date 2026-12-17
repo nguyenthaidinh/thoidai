@@ -2174,7 +2174,7 @@ public class NpcFactory {
                                                         createOtherMenu(player, ConstNpc.MENU_OPTION_SHOP_BUA,
                                                                 "Bùa của ta rất lợi hại, nhìn ngươi yếu đuối thế này, chắc muốn mua bùa để "
                                                                         + "mạnh mẽ à, mua không ta bán cho, xài rồi lại thích cho mà xem.",
-                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng",
+                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng", "Mở rộng\ntúi vàng",
                                                                 "Đóng");
                                                         break;
                                                     case 3: // nâng cấp vật phẩm
@@ -2224,7 +2224,7 @@ public class NpcFactory {
                                                         createOtherMenu(player, ConstNpc.MENU_OPTION_SHOP_BUA,
                                                                 "Bùa của ta rất lợi hại, nhìn ngươi yếu đuối thế này, chắc muốn mua bùa để "
                                                                         + "mạnh mẽ à, mua không ta bán cho, xài rồi lại thích cho mà xem.",
-                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng",
+                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng", "Mở rộng\ntúi vàng",
                                                                 "Đóng");
                                                         break;
                                                     case 3: // nâng cấp vật phẩm
@@ -2274,7 +2274,7 @@ public class NpcFactory {
                                                         createOtherMenu(player, ConstNpc.MENU_OPTION_SHOP_BUA,
                                                                 "Bùa của ta rất lợi hại, nhìn ngươi yếu đuối thế này, chắc muốn mua bùa để "
                                                                         + "mạnh mẽ à, mua không ta bán cho, xài rồi lại thích cho mà xem.",
-                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng",
+                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng", "Mở rộng\ntúi vàng",
                                                                 "Đóng");
                                                         break;
                                                     case 3: // nâng cấp vật phẩm
@@ -2309,7 +2309,7 @@ public class NpcFactory {
                                                         createOtherMenu(player, ConstNpc.MENU_OPTION_SHOP_BUA,
                                                                 "Bùa của ta rất lợi hại, nhìn ngươi yếu đuối thế này, chắc muốn mua bùa để "
                                                                         + "mạnh mẽ à, mua không ta bán cho, xài rồi lại thích cho mà xem.",
-                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng",
+                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng", "Mở rộng\ntúi vàng",
                                                                 "Đóng");
                                                         break;
                                                     case 2: // nâng cấp vật phẩm
@@ -2346,7 +2346,7 @@ public class NpcFactory {
                                                         createOtherMenu(player, ConstNpc.MENU_OPTION_SHOP_BUA,
                                                                 "Bùa của ta rất lợi hại, nhìn ngươi yếu đuối thế này, chắc muốn mua bùa để "
                                                                         + "mạnh mẽ à, mua không ta bán cho, xài rồi lại thích cho mà xem.",
-                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng",
+                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng", "Mở rộng\ntúi vàng",
                                                                 "Đóng");
                                                         break;
                                                     case 2: // nâng cấp vật phẩm
@@ -2383,7 +2383,7 @@ public class NpcFactory {
                                                         createOtherMenu(player, ConstNpc.MENU_OPTION_SHOP_BUA,
                                                                 "Bùa của ta rất lợi hại, nhìn ngươi yếu đuối thế này, chắc muốn mua bùa để "
                                                                         + "mạnh mẽ à, mua không ta bán cho, xài rồi lại thích cho mà xem.",
-                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng",
+                                                                "Bùa\n1 giờ", "Bùa\n8 giờ", "Bùa\n1 tháng", "Mở rộng\ntúi vàng",
                                                                 "Đóng");
                                                         break;
                                                     case 2: // nâng cấp vật phẩm
@@ -2664,6 +2664,9 @@ public class NpcFactory {
                                                 break;
                                             case 2:
                                                 ShopService.gI().openShopBua(player, ConstNpc.SHOP_BA_HAT_MIT_2, 2);
+                                                break;
+                                            case 3:
+                                                ShopService.gI().openShopSpecial(player, this, ConstNpc.SHOP_TUI_VANG, 4, -1);
                                                 break;
                                         }
                                     } else if (player.iDMark.getIndexMenu() == ConstNpc.MENU_START_COMBINE) {

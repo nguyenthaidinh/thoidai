@@ -13,6 +13,7 @@ import nro.models.item.Item;
 public class Inventory {
 
     public static final long LIMIT_GOLD = 500_000_000_000L;
+    public static final long GOLD_EXPANSION = 1_000_000_000L;
 
     private Player player;
 
@@ -25,7 +26,8 @@ public class Inventory {
     public List<Item> itemsBoxCrackBall;
     // public List<Item> itemsReward;
 
-    public long gold, goldLimit;
+    public long gold;
+    public volatile long goldLimit;
     public int gem;
     public int ruby;
 
@@ -49,6 +51,18 @@ public class Inventory {
 
     public long getGoldLimit() {
         return goldLimit + LIMIT_GOLD;
+    }
+
+    public boolean canExpandGoldLimit(int quantity) {
+        return quantity > 0 && goldLimit <= Long.MAX_VALUE - LIMIT_GOLD - GOLD_EXPANSION * quantity;
+    }
+
+    public synchronized boolean expandGoldLimit(int quantity) {
+        if (!canExpandGoldLimit(quantity)) {
+            return false;
+        }
+        goldLimit += GOLD_EXPANSION * quantity;
+        return true;
     }
 
     public long getGoldDisplay() {
@@ -80,11 +94,9 @@ public class Inventory {
     }
 
     public void addGold(long gold) {
-        this.gold += gold;
         long goldLimit = getGoldLimit();
-        if (this.gold > goldLimit) {
-            this.gold = goldLimit;
-        }
+        this.gold = gold > 0 && this.gold > goldLimit - gold
+                ? goldLimit : Math.min(this.gold + gold, goldLimit);
     }
 
     public void dispose() {
